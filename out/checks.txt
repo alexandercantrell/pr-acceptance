@@ -25,6 +25,8 @@ Canary Check: clean=0.8076, leaky=0.8443
 Unseen Check: new repo share=65.0%, auc=0.7720
 Unseen Check: new author share=83.6%, auc=0.7864
 Unseen Check: both new share=59.1%, auc=0.7687
+Unseen Check: seen repo auc=0.8618, baseline seen=0.7951, baseline new=0.6840
+Within-Repo Check: repos=340, share=16.3%, auc=0.7404, baseline=0.5417
 
 == lgbm.py
 Fix Check: old rules auc=0.8165 [0.8074, 0.8245]

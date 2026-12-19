@@ -35,11 +35,26 @@ def canary_test(lab,train,val,test,clean,seed):
     leaky = roc_auc_score(test.y,fit(train,val,cols,seed).predict_proba(test[cols])[:,1])
     print(f"Canary Check: clean={clean:.4f}, leaky={leaky:.4f}")
 
+def within_repo_auc(test,p):
+    #each pr is only ranked against prs of the same repository, so the repository's overall rate can't help
+    t = test.assign(p=p)
+    t = t[t.groupby("repo_id").y.transform("nunique") == 2]
+    good = pairs = 0
+    for _,g in t.groupby("repo_id"):
+        s1,s0 = g.p[g.y == 1].values,g.p[g.y == 0].values
+        good += (s1[:,None] > s0).sum()+0.5*(s1[:,None] == s0).sum()
+        pairs += len(s1)*len(s0)
+    return good/pairs,t.repo_id.nunique(),len(t)/len(test)
+
 def unseen_test(train,val,test,p):
     new_repo = ~test.repo_id.isin(train.repo_id) & ~test.repo_id.isin(val.repo_id)
     new_author = ~test.author.isin(train.author) & ~test.author.isin(val.author)
     for name,m in [("new repo",new_repo.values),("new author",new_author.values),("both new",(new_repo & new_author).values)]:
         print(f"Unseen Check: {name} share={m.mean():.1%}, auc={roc_auc_score(test.y[m],p[m]):.4f}")
+    seen,b = ~new_repo.values,test.repo_out_merge_rate.values
+    print(f"Unseen Check: seen repo auc={roc_auc_score(test.y[seen],p[seen]):.4f}, baseline seen={roc_auc_score(test.y[seen],b[seen]):.4f}, baseline new={roc_auc_score(test.y[~seen],b[~seen]):.4f}")
+    auc,n,share = within_repo_auc(test,p)
+    print(f"Within-Repo Check: repos={n}, share={share:.1%}, auc={auc:.4f}, baseline={within_repo_auc(test,b)[0]:.4f}")
 
 def main():
     root = Path(__file__).resolve().parent
