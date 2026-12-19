@@ -1,0 +1,15 @@
+model,who,n,accepted,expected
+graphsage,ai,2377,0.3496,0.4238
+graphsage,other,9667,0.5772,0.5226
+graphsage_spike,ai,2377,0.3496,0.4297
+graphsage_spike,other,9667,0.5772,0.5059
+graphsage_told,ai,2377,0.3496,0.2321
+graphsage_told,other,9667,0.5772,0.5159
+lightgbm,ai,2377,0.3496,0.4628
+lightgbm,other,9667,0.5772,0.5673
+llm,ai,2377,0.3496,0.4157
+llm,other,9667,0.5772,0.5575
+llm_prefix,ai,2377,0.3496,0.4399
+llm_prefix,other,9667,0.5772,0.5261
+llm_told,ai,2377,0.3496,0.2378
+llm_told,other,9667,0.5772,0.5607

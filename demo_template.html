@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>PR Acceptance Demo</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:900px;margin:20px auto;padding:0 10px}
+table{border-collapse:collapse;margin:8px 0}
+td,th{border:1px solid #999;padding:4px 10px;text-align:left}
+input[type=number]{width:80px}
+.up{color:#d62728}
+.down{color:#1f77b4}
+</style>
+</head>
+<body>
+<h1>PR Acceptance Demo</h1>
+<p>Outside contributors' PRs from the test months (Jul-Sep 2025). Type owner/repo#number or pick a random one.</p>
+<input id="q" size="40" placeholder="owner/repo#number">
+<button onclick="look()">Look Up</button>
+<button onclick="pick(D.rows)">Random PR</button>
+<button onclick="pick(D.rows.filter(r=>r[4]))">Random AI-Marked PR</button>
+<p id="msg"></p>
+<h2><a id="link" target="_blank"></a></h2>
+<p id="info"></p>
+<table id="models"></table>
+<button onclick="answer()">Show Answer</button> <b id="answer"></b>
+<h3>Main Reasons (LightGBM)</h3>
+<table id="why"></table>
+<h3>What If</h3>
+<table id="wi"></table>
+<p>New chance (LightGBM): <b id="new"></b> <button onclick="show(cur)">Reset</button></p>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById("data").textContent);
+const $=id=>document.getElementById(id);
+const pct=v=>(v*100).toFixed(1)+"%";
+const isRate=f=>D.feats[f].includes("rate");
+const fmt=(f,v)=>isRate(f)?pct(v):String(+v.toFixed(2));
+let cur,x;
+
+function raw(v){
+  let s=0;
+  for(const t of D.trees){
+    let i=0;
+    while(t.f[i]>=0){
+      const a=v[t.f[i]];
+      const left=(t.mt[i]==2&&isNaN(a))||(t.mt[i]==1&&(isNaN(a)||a==0))?t.dl[i]:(isNaN(a)?0:a)<=t.th[i];
+      i=left?t.l[i]:t.r[i];
+    }
+    s+=t.v[i];
+  }
+  return s;
+}
+
+function chance(v){
+  return 1/(1+Math.exp(-raw(v)));
+}
+
+function show(r){
+  cur=r;x=r[9].slice();
+  $("link").textContent=r[0]+"#"+r[1];
+  $("link").href="https://github.com/"+r[0]+"/pull/"+r[1];
+  $("info").textContent="Opened "+r[2]+(r[4]?" (AI-marked)":"")+": "+r[3];
+  $("models").innerHTML="<tr><th>Model</th><th>Chance Accepted</th></tr>"+[["LightGBM",r[6]],["GraphSAGE",r[7]],["LLM",r[8]]].map(m=>`<tr><td>${m[0]}</td><td>${pct(m[1])}</td></tr>`).join("");
+  $("why").innerHTML="<tr><th>Feature</th><th>Value</th><th>Effect</th></tr>"+r[10].map(w=>`<tr><td>${D.text[w[0]]}</td><td>${fmt(w[0],x[w[0]])}</td><td class="${w[1]?"up":"down"}">${w[1]?"raises":"lowers"}</td></tr>`).join("");
+  $("wi").innerHTML="<tr><th>Feature</th><th>Value</th></tr>"+D.what_if.map(f=>`<tr><td>${D.text[f]}${isRate(f)?" (%)":""}${D.feats[f]=="first_timer"?" (1 = yes)":""}</td><td><input type="number" id="w${f}" min="0" value="${isRate(f)?Math.round(x[f]*100):x[f]}" oninput="change(${f})"></td></tr>`).join("");
+  $("answer").textContent="";
+  $("new").textContent=pct(chance(x));
+}
+
+function change(f){
+  const v=+$("w"+f).value;
+  x[f]=isRate(f)?v/100:v;
+  $("new").textContent=pct(chance(x));
+}
+
+function pick(rows){
+  $("msg").textContent="";
+  show(rows[Math.floor(Math.random()*rows.length)]);
+}
+
+function look(){
+  const [repo,num]=$("q").value.trim().split("#");
+  const r=D.rows.find(r=>r[0].toLowerCase()==(repo||"").toLowerCase()&&r[1]==+num);
+  $("msg").textContent=r?"":"Not in the test set.";
+  if(r)show(r);
+}
+
+function answer(){
+  $("answer").textContent=cur[5]?"Accepted within 30 days":"Not accepted within 30 days";
+}
+
+show(D.rows.find(r=>r[0]=="hashicorp/terraform-provider-aws"&&r[1]==43679)||D.rows[0]);
+</script>
+</body>
+</html>

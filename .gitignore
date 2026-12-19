@@ -1,0 +1,11 @@
+data/
+outputs/
+.venv/
+.vscode/
+.claude/
+__pycache__/
+*.pyc
+.env
+out/tmp/
+out/extra.duckdb
+out/dataset.parquet
