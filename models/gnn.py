@@ -168,7 +168,7 @@ def out_of_fold(model,graphs,args,path):
     ch.save({"pr_id":ch.cat(all_ids),"emb":ch.cat(all_vec)},path)
 
 def main():
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     ap = argparse.ArgumentParser()
     ap.add_argument("--out",type=Path,default=root/"out")
     ap.add_argument("--epochs",type=int,default=150)

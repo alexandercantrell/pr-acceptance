@@ -1,21 +1,21 @@
 Every number on the slides, as printed by the scripts (Dec 18 2026 runs of this code on CPU).
 
-== closes.py
+== collect/closes.py
 Closes Check: prs=91470094, merged=70878853
 
-== features.py
+== dataset/features.py
 Dataset Check: rows=47795, random=45042, ai_marked=2806
 Split Check: train n=32081, accepted=57.7%
 Split Check: val n=3247, accepted=57.7%
 Split Check: test n=9714, accepted=57.6%
 
-== cleaning.py
+== dataset/cleaning.py
 Archive Check: opened=72958219, bots=25227694, same_repo=37898944, insiders=2527428, population=7304153
 Sample Check: sampled=60000, months=15, per_month=4000-4000
 Funnel Check: in_months=56000, found=52399, no_selfmerge_before=45539, no_merge_rights=45042
 Label Check: merged_30d=25677, other_way=312, accepted=57.7%
 
-== leakage.py
+== dataset/leakage.py
 As-Of Check: T=2024-12-01, values=320380, mismatches=0
 As-Of Check: T=2025-03-01, values=515980, mismatches=0
 As-Of Check: T=2025-08-01, values=793200, mismatches=0
@@ -28,7 +28,7 @@ Unseen Check: both new share=59.1%, auc=0.7687
 Unseen Check: seen repo auc=0.8618, baseline seen=0.7951, baseline new=0.6840
 Within-Repo Check: repos=340, share=16.3%, auc=0.7404, baseline=0.5417
 
-== lgbm.py
+== models/lgbm.py
 Fix Check: old rules auc=0.8165 [0.8074, 0.8245]
 Fix Check: self-merged kept auc=0.8152 [0.8065, 0.8241]
 Fix Check: label any merge auc=0.8151 [0.8065, 0.8238]
@@ -39,12 +39,12 @@ AI Check: other n=9667, actual=57.7%, blind=56.7% (gap +0.1% to +1.9%), told=56.
 Rarely Check: share=8.3%, accepted=12.5%, auc=0.9539
 SHAP Check: repo=43.8%, author=35.0%, pr=21.2%
 
-== graph.py
+== models/graph.py
 Graph Check: train months=10, history=805002, devs=333371, repos=112711
 Graph Check: val months=1, history=83483, devs=35685, repos=11808
 Graph Check: test months=3, history=278824, devs=117593, repos=40385
 
-== evaluate.py
+== report/evaluate.py
 Result Check: baseline test=0.7293 [0.7189, 0.7397], without rarely=0.6875, new repos=0.6840
 Result Check: graphsage test=0.8055 [0.7969, 0.8142], without rarely=0.7725, new repos=0.7740
 Result Check: graphsage_spike test=0.8005 [0.7915, 0.8086], without rarely=0.7672, new repos=0.7701
@@ -69,14 +69,14 @@ Paired Check: llm_prefix - llm = -0.0022 [-0.0084, +0.0039]
 Paired Check: graphsage_told - graphsage = -0.0050 [-0.0075, -0.0023]
 Paired Check: llm_told - llm = -0.0027 [-0.0047, -0.0008]
 
-== figures.py
+== report/figures.py
 Months Check: ai before test 20.7%-26.7%, ai test 30.7%-37.5%, other 56.2%-59.8%
 
-== demo_page.py
+== report/demo_page.py
 Tree Check: rows=200, max_diff=0.00e+00
 Page Check: prs=12044, ai=2377, size=4.7 MB
 
-== llm.py / spike.py (Dec 12 GPU runs of the same code before the rewrite; CPU tests gave identical outputs)
+== models/llm.py / models/spike.py (Dec 12 GPU runs of the same code before the rewrite; CPU tests gave identical outputs)
 bd-llm: step 4012/4012 | loss 0.4578 | val AUC 0.813 | 3099 s
 bd-llm: peak GPU memory 7.9 GB
 bd-llm-told: step 4040/4040 | loss 0.4686 | val AUC 0.810 | 3137 s
@@ -85,7 +85,7 @@ bd-llm-prefix2: step 4012/4012 | loss 0.4709 | val AUC 0.810 | 3130 s
 bd-llm-prefix2: peak GPU memory 8.1 GB
 bd-spike: profiles 56,076 embedded; nodes with a profile: dev 8.4%, repo 26.1%
 
-== ingest.py / tables.py / labels.py (original full runs; the rewritten scripts were checked on one hour, one month and 5 PRs and match)
+== collect/ingest.py / collect/tables.py / collect/labels.py (original full runs; the rewritten scripts were checked on one hour, one month and 5 PRs and match)
 GH Archive Jan 2024 - Sep 2025: about 1.4 TB streamed
 Tables: prs_opened=100939752, reviews=48559141, pr_comments=29109351, issues=50636569
 Labels: sampled=63999 (random 60000 = 4000 per month, extra AI-marked 3999), commits=162694

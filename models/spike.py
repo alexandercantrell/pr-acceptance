@@ -8,7 +8,7 @@ from tqdm import tqdm
 from transformers import AutoModel,AutoModelForCausalLM,AutoTokenizer
 from common import SPLITS,LOOKBACK_DAYS,OUTSIDE,OTHER,connect,load,months,count_at
 
-#spike step 1: an llm writes a short profile of each author and repo every month, then it gets embedded (step 2 is gnn.py --spike)
+#spike step 1: an llm writes a short profile of each author and repo every month, then it gets embedded (step 2 is models.gnn --spike)
 #a profile for month M only uses prs opened before M and their outcome as known on the first day of M
 KEYS = {"dev":("author","c.author"),"repo":("CAST(repo_id AS VARCHAR)","CAST(c.repo_id AS VARCHAR)")}
 
@@ -128,7 +128,7 @@ def node_table(prof,vec,nodes):
     return {p:[table[p][g] for g in sorted(table[p])] for p in table}
 
 def main():
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     ap = argparse.ArgumentParser()
     ap.add_argument("--db",type=Path,default=root/"outputs"/"gh.duckdb")
     ap.add_argument("--raw",type=Path,default=root/"data")

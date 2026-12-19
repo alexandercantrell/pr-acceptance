@@ -88,7 +88,7 @@ def hours(start,end):
         d += timedelta(hours=1)
 
 def main():
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     ap = argparse.ArgumentParser()
     ap.add_argument("--start",default="2024-01-01")
     ap.add_argument("--end",default="2025-10-01")

@@ -21,7 +21,7 @@ def first_closes(con):
         FROM close_events GROUP BY pr_id""")
 
 def main():
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw",type=Path,default=root/"data")
     ap.add_argument("--out",type=Path,default=root/"out")

@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 from common import SPLITS,FEATS,MODELS,connect,fit
-from features import COUNTS,api_labels,build,add_text
+from dataset.features import COUNTS,api_labels,build,add_text
 
 def asof_test(con,lab,full):
     #rebuild pretending no data exists after T: every pr opened before T must get the same counts
@@ -57,7 +57,7 @@ def unseen_test(train,val,test,p):
     print(f"Within-Repo Check: repos={n}, share={share:.1%}, auc={auc:.4f}, baseline={within_repo_auc(test,b)[0]:.4f}")
 
 def main():
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     ap = argparse.ArgumentParser()
     ap.add_argument("--db",type=Path,default=root/"outputs"/"gh.duckdb")
     ap.add_argument("--api",type=Path,default=root/"outputs")

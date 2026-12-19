@@ -16,7 +16,7 @@ def month_sql(raw,month):
             "issues":f"SELECT DISTINCT ts::TIMESTAMP AS ts, repo_id, issue_id, author FROM {src('issues')} WHERE action = 'opened'"}
 
 def main():
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw",type=Path,default=root/"data")
     ap.add_argument("--db",type=Path,default=root/"outputs"/"gh.duckdb")

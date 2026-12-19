@@ -79,7 +79,7 @@ def fig_ai_months(d,path,min_n=15):
     print(f"Months Check: ai before test {rate[before].min():.1%}-{rate[before].max():.1%}, ai test {rate[after].min():.1%}-{rate[after].max():.1%}, other {other.min():.1%}-{other.max():.1%}")
 
 def main():
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     ap = argparse.ArgumentParser()
     ap.add_argument("--out",type=Path,default=root/"out")
     args = ap.parse_args()

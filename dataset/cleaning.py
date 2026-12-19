@@ -1,7 +1,7 @@
 import argparse
 from pathlib import Path
 from common import connect,POPULATION
-from features import COUNTS,api_labels,make_seeds,count_before,add_labels
+from dataset.features import COUNTS,api_labels,make_seeds,count_before,add_labels
 
 def archive(con):
     #what the population rule removes from every pr opened in the study months
@@ -21,7 +21,7 @@ def sample(con,lab):
     return d[d.in_random]
 
 def main():
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     ap = argparse.ArgumentParser()
     ap.add_argument("--db",type=Path,default=root/"outputs"/"gh.duckdb")
     ap.add_argument("--api",type=Path,default=root/"outputs")

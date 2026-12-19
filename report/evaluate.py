@@ -59,7 +59,7 @@ def paired(d,seed):
     return rows
 
 def main():
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     ap = argparse.ArgumentParser()
     ap.add_argument("--out",type=Path,default=root/"out")
     ap.add_argument("--seed",type=int,default=42)

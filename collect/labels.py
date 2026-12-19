@@ -104,7 +104,7 @@ def fetch_text(con,raw,month,sample):
     return text
 
 def main():
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     ap = argparse.ArgumentParser()
     ap.add_argument("--db",type=Path,default=root/"outputs"/"gh.duckdb")
     ap.add_argument("--raw",type=Path,default=root/"data")

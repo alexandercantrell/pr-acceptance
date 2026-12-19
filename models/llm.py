@@ -115,7 +115,7 @@ def train(s,train_rows,val,args):
                 print(f"step {step}/{steps}: loss {np.mean(losses[-args.eval_every*args.accumulate:]):.4f}, val {roc_auc_score(val.y,score(s,val)):.4f}",flush=True)
 
 def main():
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     ap = argparse.ArgumentParser()
     ap.add_argument("--out",type=Path,default=root/"out")
     ap.add_argument("--model",default="Qwen/Qwen2.5-1.5B")

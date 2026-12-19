@@ -111,7 +111,7 @@ def monthly_graphs(pr,dev,repo,rev):
     return graphs,pd.concat(nodes,ignore_index=True)
 
 def main():
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     ap = argparse.ArgumentParser()
     ap.add_argument("--db",type=Path,default=root/"outputs"/"gh.duckdb")
     ap.add_argument("--out",type=Path,default=root/"out")

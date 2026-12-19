@@ -59,7 +59,7 @@ def sigmoid(x):
     return 1/(1+np.exp(-x))
 
 def main():
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     ap = argparse.ArgumentParser()
     ap.add_argument("--out",type=Path,default=root/"out")
     ap.add_argument("--what-if",nargs="+",choices=FEATS,default=["first_timer","pair_prs","pair_merged","author_merge_rate","repo_out_merge_rate","additions","body_len"])
@@ -79,7 +79,7 @@ def main():
     rows = [[r.repo_name,int(r.number),f"{r.ts:%Y-%m-%d}",r.title[:110],int(r.agent2),int(r.y),round(r.lightgbm,4),round(sigmoid(r.graphsage),4),
              round(sigmoid(r.llm),4),[v if v%1 else int(v) for v in x[i]],[[int(j),int(contrib[i,j] > 0)] for j in top[i]]] for i,r in enumerate(t.itertuples())]
     data = {"feats":FEATS,"text":[TEXT.get(f,f) for f in FEATS],"what_if":[FEATS.index(f) for f in args.what_if],"trees":trees,"rows":rows}
-    page = (root/"demo_template.html").read_text().replace("__DATA__",json.dumps(data,separators=(",",":")).replace("</","<\\/"))
+    page = (root/"report"/"demo_template.html").read_text().replace("__DATA__",json.dumps(data,separators=(",",":")).replace("</","<\\/"))
     (args.out/"demo.html").write_text(page)
     print(f"Page Check: prs={len(rows)}, ai={int(t.agent2.sum())}, size={len(page)/1e6:.1f} MB")
 
